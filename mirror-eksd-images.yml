@@ -1,0 +1,258 @@
+---
+# EKS-D container image mirror -> Nexus (skopeo)
+#
+# Copies every image listed in the EKS-D release manifest to Nexus,
+# single-platform (linux/amd64 by default). Images whose tag already
+# exists in Nexus are skipped, so reruns are cheap and safe with
+# Nexus "Disable redeploy".
+#
+# Credentials (pick one):
+#   export NEXUS_USERNAME=... NEXUS_PASSWORD=...   # logs in to a temporary authfile
+#   skopeo login nexus.example.com:8443            # beforehand; leave the env vars unset
+#
+# Usage:
+#   ansible-playbook mirror-eksd-images.yml --check      # shows what would be pushed
+#   ansible-playbook mirror-eksd-images.yml
+#   ansible-playbook mirror-eksd-images.yml -e force_push=true
+#   ansible-playbook mirror-eksd-images.yml -e nexus_prefix=nexus.corp.local:8443/eksd
+#
+# Requires skopeo on the host running the play (RHEL: dnf install skopeo).
+
+- name: Mirror EKS-D images to Nexus
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    eksd_release: "1.36-eks-11"
+    manifest_file: "{{ playbook_dir }}/../manifests/kubernetes-1-36-eks-11.yaml"
+    report_dir: "{{ playbook_dir }}/../artifacts/eksd-{{ eksd_release }}"
+
+    target_os: linux
+    target_arch: amd64
+
+    # <registry host[:port]>/<namespace>; source path is appended:
+    # public.ecr.aws/eks-distro/kubernetes/pause:TAG
+    #   -> nexus.example.com:8443/eksd/eks-distro/kubernetes/pause:TAG
+    nexus_prefix: "nexus.example.com:8443/eksd"
+    nexus_registry: "{{ nexus_prefix.split('/')[0] }}"
+
+    nexus_username: "{{ lookup('ansible.builtin.env', 'NEXUS_USERNAME') }}"
+    nexus_password: "{{ lookup('ansible.builtin.env', 'NEXUS_PASSWORD') }}"
+
+    # TLS to Nexus. Prefer installing the CA in /etc/containers/certs.d/<host:port>/
+    # (or set nexus_cert_dir) over turning verification off.
+    nexus_tls_verify: true
+    nexus_cert_dir: ""
+
+    # true = push even if the tag already exists in Nexus
+    force_push: false
+
+    skopeo_retries: 3
+
+    # --- argument helpers (no need to edit) ---
+    tls_args: >-
+      {{ ['--tls-verify=' ~ (nexus_tls_verify | bool | string | lower)]
+         + (['--cert-dir', nexus_cert_dir] if nexus_cert_dir | length > 0 else []) }}
+    dest_tls_args: >-
+      {{ ['--dest-tls-verify=' ~ (nexus_tls_verify | bool | string | lower)]
+         + (['--dest-cert-dir', nexus_cert_dir] if nexus_cert_dir | length > 0 else []) }}
+    auth_args: >-
+      {{ ['--authfile', tmp_authfile.path] if tmp_authfile.path is defined else [] }}
+    dest_auth_args: >-
+      {{ ['--dest-authfile', tmp_authfile.path] if tmp_authfile.path is defined else [] }}
+
+  tasks:
+
+    # ------------------------------------------------------------------
+    # Preflight
+    # ------------------------------------------------------------------
+
+    - name: Check skopeo is installed
+      ansible.builtin.command: skopeo --version
+      register: skopeo_version
+      changed_when: false
+      check_mode: false
+
+    - name: Read EKS-D manifest
+      ansible.builtin.set_fact:
+        manifest_data: "{{ lookup('ansible.builtin.file', manifest_file) | from_yaml }}"
+
+    - name: Validate manifest structure
+      ansible.builtin.assert:
+        that:
+          - manifest_data.status.components is defined
+          - manifest_data.status.components | length > 0
+        fail_msg: "Not an EKS-D release manifest: {{ manifest_file }}"
+        quiet: true
+
+    # ------------------------------------------------------------------
+    # Image list
+    # ------------------------------------------------------------------
+
+    - name: Extract image references
+      ansible.builtin.set_fact:
+        eksd_images: >-
+          {{ (image_assets | selectattr('1.arch', 'defined')
+                           | selectattr('1.arch', 'contains', target_arch) | list
+              + image_assets | rejectattr('1.arch', 'defined') | list)
+             | map(attribute='1.image.uri') | select('string')
+             | unique | sort }}
+      vars:
+        image_assets: >-
+          {{ manifest_data.status.components
+             | subelements('assets', skip_missing=true)
+             | selectattr('1.image', 'defined')
+             | selectattr('1.image.uri', 'defined')
+             | list }}
+
+    - name: Validate image references
+      ansible.builtin.assert:
+        that:
+          - eksd_images | length > 0
+          - bad_refs | length == 0
+        fail_msg: >-
+          {{ 'No images found in manifest.' if eksd_images | length == 0 else
+             'Not registry/path:tag references (digests are not supported): ' ~ bad_refs | join(', ') }}
+        quiet: true
+      vars:
+        bad_refs: "{{ eksd_images | reject('match', '^[^/\\s]+/[^@\\s]+:[^/:@\\s]+$') | list }}"
+
+    - name: Build source -> destination map
+      ansible.builtin.set_fact:
+        image_map: >-
+          {{ image_map | default([]) + [{
+               'src': item,
+               'dest': nexus_prefix ~ '/' ~ (item | regex_replace('^[^/]+/', ''))
+             }] }}
+      loop: "{{ eksd_images }}"
+
+    - name: Show selection
+      ansible.builtin.debug:
+        msg: >-
+          {{ image_map | length }} images, {{ target_os }}/{{ target_arch }},
+          -> {{ nexus_prefix }} ({{ skopeo_version.stdout }})
+
+    # ------------------------------------------------------------------
+    # Mirror
+    # ------------------------------------------------------------------
+
+    - name: Mirror with authentication
+      block:
+
+        - name: Create temporary authfile
+          ansible.builtin.tempfile:
+            state: file
+            suffix: .auth.json
+          register: tmp_authfile
+          check_mode: false
+          when: nexus_username | length > 0
+
+        - name: Log in to Nexus
+          ansible.builtin.command:
+            argv: "{{ ['skopeo', 'login', '--authfile', tmp_authfile.path,
+                       '--username', nexus_username, '--password-stdin']
+                      + tls_args + [nexus_registry] }}"
+            stdin: "{{ nexus_password }}"
+          changed_when: false
+          check_mode: false
+          no_log: true
+          when: nexus_username | length > 0
+
+        - name: Confirm existing Nexus login
+          ansible.builtin.command:
+            argv: ['skopeo', 'login', '--get-login', "{{ nexus_registry }}"]
+          register: existing_login
+          changed_when: false
+          failed_when: false
+          check_mode: false
+          when: nexus_username | length == 0
+
+        - name: Fail if not logged in
+          ansible.builtin.fail:
+            msg: >-
+              Not logged in to {{ nexus_registry }}. Set NEXUS_USERNAME and
+              NEXUS_PASSWORD, or run 'skopeo login {{ nexus_registry }}' first.
+          when:
+            - nexus_username | length == 0
+            - existing_login.rc != 0
+
+        - name: Check which tags already exist in Nexus
+          ansible.builtin.command:
+            argv: "{{ ['skopeo', 'inspect', '--raw'] + auth_args + tls_args
+                      + ['docker://' ~ item.dest] }}"
+          loop: "{{ image_map }}"
+          loop_control:
+            label: "{{ item.dest }}"
+          register: dest_check
+          changed_when: false
+          failed_when: false
+          check_mode: false
+          when: not force_push | bool
+
+        - name: Work out which images need pushing
+          ansible.builtin.set_fact:
+            existing_images: >-
+              {{ [] if force_push | bool else
+                 dest_check.results | selectattr('rc', 'defined') | selectattr('rc', 'equalto', 0)
+                 | map(attribute='item.src') | list }}
+
+        - name: Copy images to Nexus
+          ansible.builtin.command:
+            argv: "{{ ['skopeo', '--override-os', target_os, '--override-arch', target_arch,
+                       'copy', '--retry-times', skopeo_retries | string]
+                      + dest_auth_args + dest_tls_args
+                      + ['docker://' ~ item.src, 'docker://' ~ item.dest] }}"
+          loop: "{{ image_map | rejectattr('src', 'in', existing_images) | list }}"
+          loop_control:
+            label: "{{ item.src }}"
+          register: copy_results
+          ignore_errors: true
+
+      always:
+
+        - name: Remove temporary authfile
+          ansible.builtin.file:
+            path: "{{ tmp_authfile.path }}"
+            state: absent
+          check_mode: false
+          when: tmp_authfile.path is defined
+
+    # ------------------------------------------------------------------
+    # Report
+    # ------------------------------------------------------------------
+
+    - name: Collect results
+      ansible.builtin.set_fact:
+        to_push: "{{ copy_results.results | default([]) | map(attribute='item.src') | list }}"
+        failed_images: >-
+          {{ copy_results.results | default([]) | selectattr('failed', 'defined')
+             | selectattr('failed') | map(attribute='item.src') | list }}
+
+    - name: Write image inventory
+      ansible.builtin.copy:
+        dest: "{{ report_dir }}/image-inventory.tsv"
+        mode: "0644"
+        content: |
+          {{ ['SOURCE', 'NEXUS'] | join(tab) }}
+          {% for i in image_map %}
+          {{ [i.src, i.dest] | join(tab) }}
+          {% endfor %}
+      vars:
+        tab: "\t"
+      when: report_dir is directory
+
+    - name: Summary
+      ansible.builtin.debug:
+        msg:
+          - "EKS-D release:    {{ eksd_release }} ({{ target_os }}/{{ target_arch }})"
+          - "Destination:      {{ nexus_prefix }}"
+          - "Images:           {{ image_map | length }}"
+          - "{{ 'Would push:      ' if ansible_check_mode else 'Pushed:          ' }} {{ to_push | length - failed_images | length }}"
+          - "Already in Nexus: {{ existing_images | length }}"
+          - "Failed:           {{ failed_images | length }}"
+
+    - name: Fail if any image failed
+      ansible.builtin.fail:
+        msg: "Failed images: {{ failed_images }}"
+      when: failed_images | length > 0

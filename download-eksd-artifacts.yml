@@ -1,0 +1,218 @@
+---
+# EKS-D artifact downloader (Linux AMD64 by default)
+#
+# Usage:
+#   ansible-playbook download-eksd-artifacts.yml
+#   ansible-playbook download-eksd-artifacts.yml --check
+#   ansible-playbook download-eksd-artifacts.yml -e force_download=true
+#   ansible-playbook download-eksd-artifacts.yml -e manifest_file=/path/to/manifest.yaml
+#
+# Output (artifact_root):
+#   <component>/<asset name>   downloaded artifacts, verified against manifest sha256
+#   SHA256SUMS                 expected hashes from the manifest (sha256sum -c SHA256SUMS)
+#   artifact-inventory.tsv     component / asset / sha256 / source URL
+#   <manifest>.yaml            copy of the release manifest used
+
+- name: Download EKS-D artifacts
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    eksd_release: "1.36-eks-11"
+    manifest_file: "{{ playbook_dir }}/../manifests/kubernetes-1-36-eks-11.yaml"
+    artifact_root: "{{ playbook_dir }}/../artifacts/eksd-{{ eksd_release }}"
+
+    target_os: linux
+    target_arch: amd64
+
+    # false = also keep assets built for several arches (e.g. source tarballs)
+    exclude_multiarch: false
+
+    # true = redownload even when the file exists with the right checksum
+    force_download: false
+
+    download_retries: 3
+    download_timeout: 120
+
+  tasks:
+
+    # ------------------------------------------------------------------
+    # Manifest
+    # ------------------------------------------------------------------
+
+    - name: Read EKS-D manifest
+      ansible.builtin.set_fact:
+        manifest_data: "{{ lookup('ansible.builtin.file', manifest_file) | from_yaml }}"
+
+    - name: Validate manifest structure
+      ansible.builtin.assert:
+        that:
+          - manifest_data.status.components is defined
+          - manifest_data.status.components | length > 0
+        fail_msg: "Not an EKS-D release manifest: {{ manifest_file }}"
+        quiet: true
+
+    # ------------------------------------------------------------------
+    # Select artifacts
+    # ------------------------------------------------------------------
+
+    - name: Select {{ target_os }}/{{ target_arch }} archive assets
+      ansible.builtin.set_fact:
+        eksd_pairs: >-
+          {{ manifest_data.status.components
+             | subelements('assets', skip_missing=true)
+             | selectattr('1.archive', 'defined')
+             | selectattr('1.archive.uri', 'defined')
+             | selectattr('1.os', 'defined')
+             | selectattr('1.os', 'equalto', target_os)
+             | selectattr('1.arch', 'defined')
+             | selectattr('1.arch', 'contains', target_arch)
+             | list }}
+
+    - name: Drop multi-arch assets
+      ansible.builtin.set_fact:
+        eksd_pairs: "{{ eksd_pairs | selectattr('1.arch', 'equalto', [target_arch]) | list }}"
+      when: exclude_multiarch | bool
+
+    - name: Build artifact list
+      ansible.builtin.set_fact:
+        eksd_artifacts: >-
+          {{ eksd_artifacts | default([]) + [{
+               'component': item.0.name | default('unknown'),
+               'name': item.1.name | default(item.1.archive.uri | basename),
+               'url': item.1.archive.uri,
+               'sha256': item.1.archive.sha256 | default('') | lower,
+               'path': item.0.name | default('unknown') ~ '/'
+                       ~ (item.1.name | default(item.1.archive.uri | basename)
+                          | regex_replace('^/+', ''))
+             }] }}
+      loop: "{{ eksd_pairs }}"
+      loop_control:
+        label: "{{ item.0.name | default('?') }} / {{ item.1.name | default('?') }}"
+
+    - name: Validate artifact list
+      ansible.builtin.assert:
+        that:
+          - eksd_artifacts | default([]) | length > 0
+          - eksd_artifacts | rejectattr('sha256', 'match', '^[0-9a-f]{64}$') | list | length == 0
+          - eksd_artifacts | selectattr('path', 'search', '(^|/)\.\.(/|$)') | list | length == 0
+          - eksd_artifacts | map(attribute='path') | unique | list | length == eksd_artifacts | length
+        fail_msg: >-
+          Artifact list failed validation: none found, a missing/invalid sha256,
+          a '..' in an asset path, or duplicate paths. Check the manifest assets.
+        quiet: true
+
+    - name: Show selection
+      ansible.builtin.debug:
+        msg: "{{ eksd_artifacts | length }} {{ target_os }}/{{ target_arch }} artifacts selected from {{ manifest_file | basename }}"
+
+    # ------------------------------------------------------------------
+    # Download
+    # ------------------------------------------------------------------
+
+    - name: Create artifact directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      check_mode: false
+      loop: >-
+        {{ [artifact_root] + (eksd_artifacts
+           | map(attribute='path') | map('dirname') | unique
+           | map('regex_replace', '^', artifact_root ~ '/') | list) }}
+
+    - name: Download and verify artifacts
+      ansible.builtin.get_url:
+        url: "{{ item.url }}"
+        dest: "{{ artifact_root }}/{{ item.path }}"
+        checksum: "sha256:{{ item.sha256 }}"
+        force: "{{ force_download | bool }}"
+        timeout: "{{ download_timeout }}"
+        mode: "0644"
+      loop: "{{ eksd_artifacts }}"
+      loop_control:
+        label: "{{ item.path }}"
+      register: download_results
+      retries: "{{ download_retries }}"
+      delay: 5
+      until: download_results is succeeded
+      ignore_errors: true
+
+    - name: Collect failed downloads
+      ansible.builtin.set_fact:
+        failed_artifacts: >-
+          {{ download_results.results | selectattr('failed', 'defined')
+             | selectattr('failed') | map(attribute='item') | list }}
+
+    # ------------------------------------------------------------------
+    # Bundle metadata
+    # ------------------------------------------------------------------
+
+    - name: Copy manifest into bundle
+      ansible.builtin.copy:
+        src: "{{ manifest_file }}"
+        dest: "{{ artifact_root }}/{{ manifest_file | basename }}"
+        mode: "0644"
+
+    - name: Write SHA256SUMS from manifest hashes
+      ansible.builtin.copy:
+        dest: "{{ artifact_root }}/SHA256SUMS"
+        mode: "0644"
+        content: |
+          {% for a in eksd_artifacts | sort(attribute='path') %}
+          {{ a.sha256 }}  {{ a.path }}
+          {% endfor %}
+
+    - name: Write artifact inventory
+      vars:
+        tab: "\t"
+      ansible.builtin.copy:
+        dest: "{{ artifact_root }}/artifact-inventory.tsv"
+        mode: "0644"
+        content: |
+          {{ ['COMPONENT', 'ASSET', 'SHA256', 'URL'] | join(tab) }}
+          {% for a in eksd_artifacts | sort(attribute='path') %}
+          {{ [a.component, a.name, a.sha256, a.url] | join(tab) }}
+          {% endfor %}
+
+    - name: Find files in bundle
+      ansible.builtin.find:
+        paths: "{{ artifact_root }}"
+        recurse: true
+        file_type: file
+      register: bundle_files
+
+    - name: Warn about files not in this release
+      ansible.builtin.debug:
+        msg:
+          - "Files in {{ artifact_root }} that are not part of this release:"
+          - "{{ stray_files }}"
+      vars:
+        expected_files: >-
+          {{ eksd_artifacts | map(attribute='path') | list
+             + ['SHA256SUMS', 'artifact-inventory.tsv', manifest_file | basename] }}
+        stray_files: >-
+          {{ bundle_files.files | map(attribute='path')
+             | map('relpath', artifact_root) | difference(expected_files) | sort }}
+      when: stray_files | length > 0
+
+    # ------------------------------------------------------------------
+    # Summary
+    # ------------------------------------------------------------------
+
+    - name: Summary
+      ansible.builtin.debug:
+        msg:
+          - "EKS-D release:  {{ eksd_release }} ({{ target_os }}/{{ target_arch }})"
+          - "Artifacts:      {{ eksd_artifacts | length }}"
+          - "Downloaded:     {{ download_results.results | selectattr('changed', 'defined') | selectattr('changed') | list | length }}"
+          - "Already valid:  {{ eksd_artifacts | length - (download_results.results | selectattr('changed', 'defined') | selectattr('changed') | list | length) - failed_artifacts | length }}"
+          - "Failed:         {{ failed_artifacts | length }}"
+          - "Bundle:         {{ artifact_root }}"
+          - "Verify offline: cd {{ artifact_root }} && sha256sum -c SHA256SUMS"
+
+    - name: Fail if any download failed
+      ansible.builtin.fail:
+        msg: "Failed downloads: {{ failed_artifacts | map(attribute='url') | list }}"
+      when: failed_artifacts | length > 0

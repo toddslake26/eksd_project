@@ -1,0 +1,652 @@
+apiVersion: distro.eks.amazonaws.com/v1alpha1
+kind: Release
+metadata:
+  creationTimestamp: null
+  name: kubernetes-1-37-eks-4
+spec:
+  channel: 1-37
+  number: 4
+status:
+  components:
+  - assets:
+    - arch:
+      - arm64
+      archive:
+        sha256: 2be45255b3baee9361b2ec506f697d033133eed01da2ae0d8b8abac97bba5c2b
+        sha512: 4bf599cac22274721b5c656be8dbaacd5920a697e393534478cb1d9bbfb8de348ea9398ddc4654ba38fcb999bc825ec8e84077a43457b08b53a26ba7bd2ade7f
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-client-linux-arm64.tar.gz
+      description: Kubernetes client tarball for linux/arm64
+      name: kubernetes-client-linux-arm64.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: 43e5614af9808d9caa163284d76b760910198ded2d1907e9901133750c76b139
+        sha512: e1bd5e331b72c0bc2c72c3af782b1a6ecbf809c78480da309c00ca5f49287495568059409d1eb962b27eb2e579d7439f20c5c2ef5c24b2eee0882247d9a5539a
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-server-linux-arm64.tar.gz
+      description: Kubernetes server tarball for linux/arm64
+      name: kubernetes-server-linux-arm64.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: 2daadeddd72e5e831a25de1ededa6962b857ce37546bba67e1c550906f360280
+        sha512: deb887a76969a5b1cb1275ec54015b21ee883d53199b2589cd5b20a13c83bbe6259b44c4e8de48abd57295e7b55a919958e8ff808b1fcfac98893d83b37f556d
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-node-linux-arm64.tar.gz
+      description: Kubernetes node tarball for linux/arm64
+      name: kubernetes-node-linux-arm64.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: fb607ed00eb3179a0b17ac9621da42f8a2ce9ab71e2655131707de0abaa4a1ec
+        sha512: a2fe45b6bf3fbf516b6b6cbba84309945a068d5d16c98b9f520d76eb0db9934b7e19f4cfac6bf395c2fd3149510eabbf830bfc62f19d789310d6096f947b84b3
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-client-linux-amd64.tar.gz
+      description: Kubernetes client tarball for linux/amd64
+      name: kubernetes-client-linux-amd64.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: c27dbd87ef5da9dcd189ac5e49593d8b7441974863346e1d8cd7b67fb5e59a2e
+        sha512: 82d39eec3b712c406c7f372ba862a14043f9519883e0ea26e2a20f5100d1353d6ba0b5d8d10349032197e24eb25c7f3360789b8c787f05d4b5e44b23f090b627
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-server-linux-amd64.tar.gz
+      description: Kubernetes server tarball for linux/amd64
+      name: kubernetes-server-linux-amd64.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 7046c6e43a8fb4c3a1275e69c74bd92c112f3dc0365acbd7fa41dd55f28d8273
+        sha512: a08fe2a8352eab796f055cf0073236e8ddb3b9b99ae2711b02f6ee8b349bd49bf959c18f4547dbb4c79358fbfc5fcee78e1a285fe352cc365f9131e02367ff5d
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-node-linux-amd64.tar.gz
+      description: Kubernetes node tarball for linux/amd64
+      name: kubernetes-node-linux-amd64.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 7d1e936705e4fbb660aefdd64c7a7d5014144a0b8a8a5f0ea4cafe67a999e868
+        sha512: 9c7dafacb3317d02ba1c3f7d013369c4ce9439dc219cbf75935c63ee7aa142c75c26c964f8e5573a19485e78b2a19c585eb6335147a3c759b77e2416f3b53e0a
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-client-windows-amd64.tar.gz
+      description: Kubernetes client tarball for windows/amd64
+      name: kubernetes-client-windows-amd64.tar.gz
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: ebc65ca82117592e12394b760e3fb8dc991af21c3eee4d9045aadb6bfb007fb3
+        sha512: f49202e93d4d8e85b5fd1a9b953f4ecdb2c8c8d69528cc2225b5e5cad8ce2b46308dd27ca82ade88f3d645a136f6b4f85ba313e881e308abebe8e602a799c2e7
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-node-windows-amd64.tar.gz
+      description: Kubernetes node tarball for windows/amd64
+      name: kubernetes-node-windows-amd64.tar.gz
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 4ccdb645ff4ee915e309bb146a4b8472c519022d0b83e56cd722f13a4eb02b7f
+        sha512: ed91ff4e5c571c4ac2adac53c85326e66506af7615577dc6d1db159774a4dee1a7c2b19c2a29fc676b58b85b4f46d326beb15d642b1ad71ac773e302a5720276
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-client-darwin-amd64.tar.gz
+      description: Kubernetes client tarball for darwin/amd64
+      name: kubernetes-client-darwin-amd64.tar.gz
+      os: darwin
+      type: Archive
+    - arch:
+      - amd64
+      - arm64
+      description: kube-apiserver container image
+      image:
+        imageDigest: sha256:74ff90ec552e7fd9539b8e66150edb5abc788ca9a91b095ad1e90cd080b8781d
+        uri: public.ecr.aws/eks-distro/kubernetes/kube-apiserver:v1.37.1-eks-1-37-4
+      name: kube-apiserver-image
+      os: linux
+      type: Image
+    - arch:
+      - amd64
+      - arm64
+      description: kube-controller-manager container image
+      image:
+        imageDigest: sha256:8d2c590c3cf7683086831236ad092a75fb81e6fb6f3902698e6367df4af4765a
+        uri: public.ecr.aws/eks-distro/kubernetes/kube-controller-manager:v1.37.1-eks-1-37-4
+      name: kube-controller-manager-image
+      os: linux
+      type: Image
+    - arch:
+      - amd64
+      - arm64
+      description: kube-scheduler container image
+      image:
+        imageDigest: sha256:9f0ef8e1c5792f2c641f7d291ad229282524aece43161a758d2ffad7d8a68908
+        uri: public.ecr.aws/eks-distro/kubernetes/kube-scheduler:v1.37.1-eks-1-37-4
+      name: kube-scheduler-image
+      os: linux
+      type: Image
+    - arch:
+      - amd64
+      - arm64
+      description: pause container image
+      image:
+        imageDigest: sha256:66ca04b88d7a03a1bf40bce7fabce7aade9028276b7fb603ecb0a4e8b08e6fa4
+        uri: public.ecr.aws/eks-distro/kubernetes/pause:v1.37.1-eks-1-37-4
+      name: pause-image
+      os: linux
+      type: Image
+    - arch:
+      - arm64
+      archive:
+        sha256: c6a863889f3caaf902d57464a1a2bac5eb74c7b8a2c6f68d3aa6e8b2a59de53a
+        sha512: 25e906a747639c760d3f55c70458fcf40fdb41655a0ae025641f49dea34ae029301581c75fe0070a772986ec3b3d2a54d275eb88b4cda14bc343e8075f295611
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-apiserver
+      description: kube-apiserver binary for linux/arm64
+      name: bin/linux/arm64/kube-apiserver
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: c6228908ec7f83a3dbcf43d0083620b01efdb63097488c544510b7494147ebf7
+        sha512: f12b0e34f7850157816f6753bb77271fad337ef729d44f44ef4c5219eb2ee15996e89d9b82ddd85307add6b2fc10897c583c314ef625f6d730bcc7aa5fd5e357
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-controller-manager
+      description: kube-controller-manager binary for linux/arm64
+      name: bin/linux/arm64/kube-controller-manager
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: b252955c7e0a59d0fc0c92dfc63842db7d2100c98a1b3416d51d7e9b6130a9cb
+        sha512: 445efabb5ffcb9a47895be51c1f0763418f2b89853da30765461a97fec4b5697f8eb304afa600a8de4350e27c2ad52ac27136b91176e98b6acd1d534be9f0bc4
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-scheduler
+      description: kube-scheduler binary for linux/arm64
+      name: bin/linux/arm64/kube-scheduler
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: 25a18fbf381c3ecb985a8b80a43bb57858e5e43a1986c03ffe44742a41a7ff7c
+        sha512: 269ef5e96e41a56bcf483a26c47be05bc1383d4f852ea4e60190d03fcbe173cdfdc1dc89d9c4eda5e2f0e7c019651710a1775b3c2ab4f1ba999c9d9312067b18
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kubectl
+      description: kubectl binary for linux/arm64
+      name: bin/linux/arm64/kubectl
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: d5c14f6f283f62aaa088b80114337e0ec11fb766ba91645f3375612e9321d386
+        sha512: 58d83a5ffb122a60fe56ee7bd84fa57674ad9ef91045ad7f093ceae32e18f66337acee0da8cddceef0362ba26401faf44eb0c5f76d9e879954a6eef71592e2cb
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kubelet
+      description: kubelet binary for linux/arm64
+      name: bin/linux/arm64/kubelet
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: fbbbb5a2badc8f0db84f2a8aee1ccf28b013ae2a5c9f84026f4a49c451013a5d
+        sha512: 7080ad135a4ef8f0f7862b7528b07e05b7d0c5ee7ebd5af1b9f44aa5c35d41c03d0db9233109ca1c6e33b189eb9d42b592788c31c2d9da87fcaa06ba41f7bc20
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kubeadm
+      description: kubeadm binary for linux/arm64
+      name: bin/linux/arm64/kubeadm
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 65a0016666c2900f2be4256075dc5fd6178a527567d4bbfd759d2fbc97b4badb
+        sha512: 6d2bd3073d1cd9c68b2619f21e1020aef43f297503291b0d78d988963e97f0b8e20f7cbcba6bcf8d07d34af26e3268e062baf9e6eee77584e95bf780a3193dbc
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-apiserver
+      description: kube-apiserver binary for linux/amd64
+      name: bin/linux/amd64/kube-apiserver
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 305f4a75ee7643b3ac2ff6bd4b1fd3028f53b16127f112b69f9a908eb199d7ad
+        sha512: 0891e632fd55cf081d6e435f368a895819627313b1a2d15b069e9efb936539bb5cdd5c8028efa4522ae057f65239366bb5ac9384858f585aa4b7b74aed55eba1
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-controller-manager
+      description: kube-controller-manager binary for linux/amd64
+      name: bin/linux/amd64/kube-controller-manager
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 4cd20c5139eda4951d2236f6759e272dccb360131f7ac922deece5dc4cde7067
+        sha512: d2a24b84c56760753db1e2be57dbbd9c54826834b97a4a9c649784b375c31de82dd42c6d23d73e04f6f00f82ac842379f5056b42d3710b73ccf4971695130bed
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-scheduler
+      description: kube-scheduler binary for linux/amd64
+      name: bin/linux/amd64/kube-scheduler
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: ea02aca017e813dd13a5624017f171967e76efdfdb9efa5280c06a31ead51ba3
+        sha512: beb5af31b24cad45eb24281636c9ee46a106c538f9f0c245c70ddecefad0356a91fdfc77b821e287becd4914b9bae716e98fff73163410e26b124177021fade6
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kubectl
+      description: kubectl binary for linux/amd64
+      name: bin/linux/amd64/kubectl
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: e9dad3c73cc780e473d0077b15be2c4a5c7dcc7f1e959fd63d67042e149cc6cd
+        sha512: 8fd9b39301f8b0d90e8bec360d907c70b3033f7513b243c122d6ec9de840410eb48c8377230b9e2ff5995a6dc3cbdc5a8d4a252e99e623b4784929c49d4f6371
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kubelet
+      description: kubelet binary for linux/amd64
+      name: bin/linux/amd64/kubelet
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: c851293885648bd2342d673bdcc824caeb5d0f2605ba6d3bafa34238f9f2c3fa
+        sha512: 414ea2031f2a4855876f514554ca3c88aace1f7cd6f590ca186c14dc46f2d0c10e05be89df30a3a401be22bf720661c0a7048cf07ce2172bac73f2a6eede5c4a
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kubeadm
+      description: kubeadm binary for linux/amd64
+      name: bin/linux/amd64/kubeadm
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: ae1619e6d63e18bd52d9b543cb6f8147f7f258737c8046e31d4ee112f65471ba
+        sha512: c20cc76823f5352accefe5632dba53fc12e59b6e80feb2173b63b97189b6e2f61917d941e407c290f4c3eedf9a4db09ce840e7dc93412cfbb143482b82fe0b31
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/windows/amd64/kubeadm.exe
+      description: kubeadm.exe binary for windows/amd64
+      name: bin/windows/amd64/kubeadm.exe
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 95a8ee74f86559d18d3c960b84e8c03c76bee5cebd41be7c5a8ee07eea48dab9
+        sha512: d0f4dd6c5cb2920ed6c7f723705f8bb8d6db57e9db38fa88b5078a3ba5713314a8dd6310562b6759e6986295c99680760cfc58b17b99e484a0f0542d3614330e
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/windows/amd64/kubectl.exe
+      description: kubectl.exe binary for windows/amd64
+      name: bin/windows/amd64/kubectl.exe
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 26ff7b8d1e5a76f903a9e8d9a11fe7dd814b907223523a328e19c260017ec4df
+        sha512: c17c1f64b3a6f286e9f095005b9df8b3427135bb33164e773fb7ee975695289d7fd759f44dba650b12b46b1c9d28f5839dda4addaa14cd359786d139c110a7e0
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/windows/amd64/kubelet.exe
+      description: kubelet.exe binary for windows/amd64
+      name: bin/windows/amd64/kubelet.exe
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 479eb9ea3f8654685b30e49ce38973bf108cb7ad33a40019b895bf32d325e8f6
+        sha512: 863c0f13a2e1ef12c6298d2fbb9f2a704c131f7ece8c6d3139a79342368d115dd091539273708f49bfe709b5c1864002e05b2efc1f083355381ce83075f53c55
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/darwin/amd64/kubectl
+      description: kubectl binary for darwin/amd64
+      name: bin/darwin/amd64/kubectl
+      os: darwin
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 5b3c6e42f8f3283d7743bafe2f2802a2fec2eda5165e01e41563435d2309b0b9
+        sha512: 49b433dd12ac6e270cf0e404e8372b838da0fc2aa88400b7b8a81a79d0362dc8cbfcfba410ec1e1cf1b42d55f1878b1e25c3a4a1c94aa5ea207a2c36e95afc93
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-apiserver.tar
+      description: kube-apiserver linux/amd64 OCI image tar
+      name: bin/linux/amd64/kube-apiserver.tar
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: a6dfefbe6da448d872f2525d6288b4a24bad3357d1c1d49358b7ab8c4b301881
+        sha512: 75193a5c1eaaaa70d6ec1ac57c6aec7ddbb6b94ed4d33fcfea87589c2de9f073a139c97ff98a9d029cc0edfa852cf6d52bf5c002a4f544e1d94566361f22163d
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-apiserver.tar
+      description: kube-apiserver linux/arm64 OCI image tar
+      name: bin/linux/arm64/kube-apiserver.tar
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: ed31e7ade788f9f404d1a1f365aba441d7f8f42de5bf03ba877ecb208181ca8f
+        sha512: 2c94a471bf8eaa87f49dc02041c6602ae129f1a90dd9411312f7f1a30d1d5aa8768c42e2471a844844f9cbc0db198aabc8512f47e33e0ef20a92af6fa0e329a6
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-controller-manager.tar
+      description: kube-controller-manager linux/amd64 OCI image tar
+      name: bin/linux/amd64/kube-controller-manager.tar
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: 5dbdb7fd6a27689f55633748d2c0a3f91f1d9d3fefe9000320ac59085aa8ca4a
+        sha512: e840dadd8de3454fad1a245a3a67ef84369a2ebe8bea525bb20260202b167ba99f2cd8ea4da776400557f709fe7f4fc240999fa61d5f180fdc45c463aef19478
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-controller-manager.tar
+      description: kube-controller-manager linux/arm64 OCI image tar
+      name: bin/linux/arm64/kube-controller-manager.tar
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: f5cc500e90610eeba2a9536d76dcbe549ac11b171b2dbdd0b2953470ae38dddf
+        sha512: 930194745bba42398726f53627dd3f4261f4931f38927f85a298637eb7ea20c88aee0b7acb0975680e8b6c555881700c9a97c03d5a420684507d197da41515d2
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-scheduler.tar
+      description: kube-scheduler linux/amd64 OCI image tar
+      name: bin/linux/amd64/kube-scheduler.tar
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: adcbd8702bd0a59ba0e15a88a26177697287be8c47f918600ebd737fd19fde03
+        sha512: 27364de1d0bafe88537e62a160d3c60753ab265283e634bdb2b0abe346a296034faab6f82251f3bfb594eb66eae421592cc1d8f57f4279202e3399fadfda0746
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-scheduler.tar
+      description: kube-scheduler linux/arm64 OCI image tar
+      name: bin/linux/arm64/kube-scheduler.tar
+      os: linux
+      type: Archive
+    - archive:
+        sha256: 34867c17bc429b6f61899f914678df4c4550010a01347d4801e94fd45ddef1de
+        sha512: c71bb2c415095290bb3b95a8638d34762f1b4795d4b5195b7299640a45faa921e39f38cd61d8bee9ea4b501677eb1ed4af13874d2310c54ba4a39affbd24842a
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-src.tar.gz
+      description: Kubernetes source tarball
+      name: kubernetes-src.tar.gz
+      type: Archive
+    gitCommit: 87f5b3166df5d1e8b2067494808b41fe5f05fa2d
+    gitTag: v1.37.1
+    name: kubernetes
+  - assets:
+    - arch:
+      - amd64
+      archive:
+        sha256: bf704e537586d75ed25706296854ac1ac0124191d98def7bdd6e5ee9c58a6b6c
+        sha512: 4274024c34e68963fe5c780ded8aa9f74c6356d2153aaa465b988f09e01edb970952be738cf5c1ab85f548ef62a4cfdb9a5745738df067d475a1cc4153156931
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/aws-iam-authenticator/0.0.75-v0.7.24-cvefix/aws-iam-authenticator-windows-amd64-0.0.75-v0.7.24-cvefix.tar.gz
+      description: aws-iam-authenticator tarball for windows/amd64
+      name: aws-iam-authenticator-windows-amd64-0.0.75-v0.7.24-cvefix.tar.gz
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: cb0511eb46e1bb4087d724e8bcde3ee37b10f7bb9ad2605c7a8aa20b6512bbd9
+        sha512: 11872a4077e412e9c4c1bffedb5bb0912d773b2ae9c6f9a37aeff33841e75dd91c20ca08728d6b19e411228d088326180007ff07d58be711026f700e75214e9c
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/aws-iam-authenticator/0.0.75-v0.7.24-cvefix/aws-iam-authenticator-darwin-amd64-0.0.75-v0.7.24-cvefix.tar.gz
+      description: aws-iam-authenticator tarball for darwin/amd64
+      name: aws-iam-authenticator-darwin-amd64-0.0.75-v0.7.24-cvefix.tar.gz
+      os: darwin
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: 905e1e87e76f19738b73c0e403f62bc427621da3417157019522bfc37819eec9
+        sha512: e8028916172f30e3a05fde6379cef6ab2ddd76f585856617585e1ad5660c0fc7d8c5c4f2b9e848f3316c327e8a5e1f9f3750d2da33b2f4229a8be842aa7c73fc
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/aws-iam-authenticator/0.0.75-v0.7.24-cvefix/aws-iam-authenticator-linux-arm64-0.0.75-v0.7.24-cvefix.tar.gz
+      description: aws-iam-authenticator tarball for linux/arm64
+      name: aws-iam-authenticator-linux-arm64-0.0.75-v0.7.24-cvefix.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 88ea18c3f2f73f487b85543634273b971dc40fe91ee08466ff1673edd6fc4963
+        sha512: 579bbf066c40e41b05da8a4511446cb8f0faecff60f0530b8de58fc6c564dc3c588cdc87bce5c2f93ea71114f6c8acb0e68b5a23a713b7543fcd0b92c79befd9
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/aws-iam-authenticator/0.0.75-v0.7.24-cvefix/aws-iam-authenticator-linux-amd64-0.0.75-v0.7.24-cvefix.tar.gz
+      description: aws-iam-authenticator tarball for linux/amd64
+      name: aws-iam-authenticator-linux-amd64-0.0.75-v0.7.24-cvefix.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      - arm64
+      description: aws-iam-authenticator container image
+      image:
+        imageDigest: sha256:f5dd3986cc2db09cecd746ada9f3fbf9155b729e61fa8f5f1aa049178429a4b6
+        uri: public.ecr.aws/eks-distro/kubernetes-sigs/aws-iam-authenticator:v0.7.24-cvefix-eks-1-37-4
+      name: aws-iam-authenticator-image
+      os: linux
+      type: Image
+    gitTag: 0.0.75-v0.7.24-cvefix
+    name: aws-iam-authenticator
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: livenessprobe container image
+      image:
+        uri: public.ecr.aws/csi-components/livenessprobe:v2.16.0-eksbuild.4
+      name: livenessprobe-image
+      os: linux
+      type: Image
+    gitTag: v2.16.0
+    name: livenessprobe
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: csi-node-driver-registrar container image
+      image:
+        uri: public.ecr.aws/csi-components/csi-node-driver-registrar:v2.14.0-eksbuild.4
+      name: csi-node-driver-registrar-image
+      os: linux
+      type: Image
+    gitTag: v2.14.0
+    name: node-driver-registrar
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: coredns container image
+      image:
+        imageDigest: sha256:e1145b04c8634f39a4cb65159d03e57011cbf4e54d527e797f03fd069c0cfb4a
+        uri: public.ecr.aws/eks-distro/coredns/coredns:v1.14.7-eks-1-37-4
+      name: coredns-image
+      os: linux
+      type: Image
+    gitTag: v1.14.7
+    name: coredns
+  - assets:
+    - arch:
+      - arm64
+      archive:
+        sha256: 6206ae241d86a9b3b4e4cba7a8f27ec7d324ac935bf8ea77da6a5f894d945f2d
+        sha512: c59420e3f2c6354f336dfa5c643b3fd8f89be794d067647abb3ed6c66f6e09c8158e9d1d11db8efcd045a098674b2bd85577ddcfd164e4d3cf4ca809309dabee
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-proxy
+      description: kube-proxy binary for linux/arm64
+      name: bin/linux/arm64/kube-proxy
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: 5cfcf019c6966b0037326cefe9e306c9989a926cd77e13aeaa7b242bda1c8648
+        sha512: dacc5e6d1f17e880ece70732c3382bbe22809d66d0ca2f57e20b07fa26ca7620aeff2553833c5658a0d33e8d8c3c8ee3a5b59d5957249052bb4dec7f0ab53d16
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-proxy
+      description: kube-proxy binary for linux/amd64
+      name: bin/linux/amd64/kube-proxy
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: cbaf39514ad7cb94595afe929a9f78e6a887191e362fa01fc3be77a696d3e0a4
+        sha512: 5724cf51e63fc078d9b33e976d27d116d7150d0c51a6335b235295a22c897844dbd7b55ba71fb2abb2282786b7eb2610a2c867042802215c29763b45247bbcda
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/windows/amd64/kube-proxy.exe
+      description: kube-proxy binary for windows/amd64
+      name: bin/windows/amd64/kube-proxy.exe
+      os: windows
+      type: Archive
+    - arch:
+      - amd64
+      - arm64
+      description: kube-proxy container image
+      image:
+        imageDigest: sha256:58396000f4eb9a8694a5ac22786e59b15fc4a0038b1b710b5b74fe02f050d9fa
+        uri: public.ecr.aws/eks-distro/kubernetes/kube-proxy:v1.37.1-eks-1-37-4
+      name: kube-proxy-image
+      os: linux
+      type: Image
+    - arch:
+      - amd64
+      archive:
+        sha256: 897efdc3f0b8948420fad286ccf3792ec65ed1148507ce516c07950763c6532f
+        sha512: 842eb8e3c5cd74d2dec019ba39a2329cc598ac84892ab4b0064f11122fda9fe7513c9eccbab6fe557d38b9acb6495a8daff232c5f94bc43076e1cc34c2e585fe
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/amd64/kube-proxy.tar
+      description: kube-proxy linux/amd64 OCI image tar
+      name: bin/linux/amd64/kube-proxy.tar
+      os: linux
+      type: Archive
+    - arch:
+      - arm64
+      archive:
+        sha256: 7e6fe35e53cdaedbc4bfd0a2e4ec661fcf0b06a4f27add11bf59e6487eab2e3b
+        sha512: 0d85208950ff9ff1c52eeda166fa5858d1bf3e5cef91df1eb0bf3d5067ace62b9a0be10311f902dee85318d92127bb13c95197ef1d2e857d5caca51c79b3ccd2
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/bin/linux/arm64/kube-proxy.tar
+      description: kube-proxy linux/arm64 OCI image tar
+      name: bin/linux/arm64/kube-proxy.tar
+      os: linux
+      type: Archive
+    gitTag: v1.37.1
+    name: kube-proxy
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: metrics-server container image
+      image:
+        imageDigest: sha256:1d3cae08d3d3d7be5c50a2c7d313f88c100815ce10d83079a55ce9136ed8ab08
+        uri: public.ecr.aws/eks-distro/kubernetes-sigs/metrics-server:v0.7.2-eks-1-32-8
+      name: metrics-server-image
+      os: linux
+      type: Image
+    gitTag: v0.7.2
+    name: metrics-server
+  - assets:
+    - arch:
+      - arm64
+      archive:
+        sha256: 8de017ac9609f2299cd5b16f6a9cf60a9c19be6508a150b76d283f1aa84e8d1d
+        sha512: 435c7a1889e8c1ac7c451429fd2a7c1877ad2ec3ace08e01ad3544bf08fd262e7bb1939066567a67fa1d98efd15a9b57956c430fa9faac7a72dbd54def3837c4
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/etcd/v3.6.12/etcd-linux-arm64-v3.6.12.tar.gz
+      description: etcd tarball for linux/arm64
+      name: etcd-linux-arm64-v3.6.12.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: f26add5510ae637475edaaf45fd53a456f8e2492ffd130d80b0f9d91ea3bb218
+        sha512: 0cbebb45726b6eba361dee22466b2b47c7dba03787b3299361a7795973111b81debaf10587670b028d63ed468d7a1abf744ca024fd438e94d78fd4c9c5bde2e4
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/etcd/v3.6.12/etcd-linux-amd64-v3.6.12.tar.gz
+      description: etcd tarball for linux/amd64
+      name: etcd-linux-amd64-v3.6.12.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      - arm64
+      description: etcd container image
+      image:
+        imageDigest: sha256:ba8eb3affcb7d04f5be878cd2850054a4723eb04b8d4f64572b60819b5b030f9
+        uri: public.ecr.aws/eks-distro/etcd-io/etcd:v3.6.12-eks-1-37-4
+      name: etcd-image
+      os: linux
+      type: Image
+    gitTag: v3.6.12
+    name: etcd
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: csi-resizer container image
+      image:
+        uri: public.ecr.aws/csi-components/csi-resizer:v1.14.0-eksbuild.3
+      name: csi-resizer-image
+      os: linux
+      type: Image
+    gitTag: v1.14.0
+    name: external-resizer
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: csi-attacher container image
+      image:
+        uri: public.ecr.aws/csi-components/csi-attacher:v4.9.0-eksbuild.3
+      name: csi-attacher-image
+      os: linux
+      type: Image
+    gitTag: v4.9.0
+    name: external-attacher
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: csi-provisioner container image
+      image:
+        uri: public.ecr.aws/csi-components/csi-provisioner:v5.3.0-eksbuild.3
+      name: csi-provisioner-image
+      os: linux
+      type: Image
+    gitTag: v5.3.0
+    name: external-provisioner
+  - assets:
+    - arch:
+      - amd64
+      - arm64
+      description: csi-snapshotter container image
+      image:
+        uri: public.ecr.aws/csi-components/csi-snapshotter:v8.3.0-eksbuild.1
+      name: csi-snapshotter-image
+      os: linux
+      type: Image
+    - arch:
+      - amd64
+      - arm64
+      description: snapshot-controller container image
+      image:
+        uri: public.ecr.aws/csi-components/snapshot-controller:v8.3.0-eksbuild.1
+      name: snapshot-controller-image
+      os: linux
+      type: Image
+    gitTag: v8.3.0
+    name: external-snapshotter
+  - assets:
+    - arch:
+      - arm64
+      archive:
+        sha256: f48c0e4e49d7edf07d296f3beb58fb39208fe3d5e46fefc0ac4215ade21fadf6
+        sha512: a4d522e3cef4058887f3ae0f207a7d01ec173dbecaba8670d967c93193e771c284c669bc900ceb8065f2ff6294d6e5006e81434c9a8aa3ad34677ea7a274bdb1
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/plugins/v1.9.1/cni-plugins-linux-arm64-v1.9.1.tar.gz
+      description: cni-plugins tarball for linux/arm64
+      name: cni-plugins-linux-arm64-v1.9.1.tar.gz
+      os: linux
+      type: Archive
+    - arch:
+      - amd64
+      archive:
+        sha256: fff6a7f98b94a06f3045a46d66f885116902a159a28309b25eebdddf5bffe4df
+        sha512: 9e6c96ba21e8968cfba952a2ff07a0fbf6888799f31b1c20e38a33d19ed4bd2daeae9762ee4380c4b06feb5bfcbf57b4ccaa11e384106d6347d2257a6c06ec11
+        uri: https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/plugins/v1.9.1/cni-plugins-linux-amd64-v1.9.1.tar.gz
+      description: cni-plugins tarball for linux/amd64
+      name: cni-plugins-linux-amd64-v1.9.1.tar.gz
+      os: linux
+      type: Archive
+    gitTag: v1.9.1
+    name: cni-plugins
+  date: "2026-10-25T06:42:54Z"
+
